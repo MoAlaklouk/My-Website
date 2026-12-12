@@ -1,567 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="keywords"
-    content="jigar sable, portfolio, jigar, full stack dev, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
-  <meta name="description" content="Welcome to Jigar's Portfolio. Full-Stack Web Developer and Android App Developer" />
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-    integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <!-- Favicon -->
-  <link id='favicon' rel="shortcut icon" href="./assets/images/profile2.jpg" type="image/x-png">
-  <title>Portfolio | Mohammed Alaklouk</title>
+  <title>Mohammed Alaklouk — Mobile Application Developer (Flutter)</title>
+  <meta name="description" content="Mohammed Alaklouk — Mobile Application Developer specialising in Flutter. 6+ years building large-scale Android & iOS apps with Clean Architecture, MVVM, Firebase and CI/CD.">
+  <meta name="keywords" content="Mohammed Alaklouk, Flutter developer, mobile application developer, Android, iOS, Dart, Firebase, portfolio">
+  <meta name="author" content="Mohammed Alaklouk">
+  <meta name="theme-color" content="#07090c">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohammed Alaklouk — Mobile Application Developer">
+  <meta property="og:description" content="Flutter developer building large-scale Android & iOS apps. See projects, experience and download my CV.">
+  <meta property="og:url" content="https://moalaklouk.github.io/My-Website/">
+  <meta property="og:image" content="https://moalaklouk.github.io/My-Website/assets/img/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 
-<body oncontextmenu="return false">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- pre loader -->
-  <!-- <div class="loader-container">
-  <img draggable="false" src="./assets/images/preloader.gif" alt="">
-</div> -->
-
-  <!-- navbar starts -->
-  <header>
-    <a href="" class="logo"></i>MohAlaklouk</a>
-
-    <div id="menu" class="fas fa-bars"></div>
-    <nav class="navbar">
-      <ul>
-        <li><a class="active" href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-  <!-- navbar ends -->
-
-
-  <!-- hero section starts -->
-  <section class="home" id="home">
-    <div id="particles-js"></div>
-
-    <div class="content">
-      <h2>Hi There,<br /> I'm Mohammed <span>Alaklouk</span></h2>
-      <p>i am into <span class="typing-text"></span></p>
-      <a href="#about" class="btn"><span>About Me</span>
-        <i class="fas fa-arrow-circle-down"></i>
+  <!-- ============ Header ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="brand" aria-label="Mohammed Alaklouk — home">
+        <span class="brand__mark">MA</span>
+        <span class="brand__name">Mohammed Alaklouk</span>
       </a>
-      <div class="socials">
-        <ul class="social-icons">
-          <li><a  href="https://github.com/MoAlaklouk" class="fab fa-github" aria-label="GitHub" target="_blank"></a></li>
-          <li><a href="mailto:moh.alaklouk@gmail.com" class="fas fa-envelope" aria-label="Mail" target="_blank"></a></li>
-          <li> <a href="https://wa.link/7n7bgm" class="fab fa-whatsapp" aria-label="WhatsApp" target="_blank"></a></li>
-          <li> <a href="https://t.me/moAlaklouk" class="fab fa-telegram-plane" aria-label="Telegram" target="_blank"></a></li>
-          <li><a class="instagram" aria-label="Instagram" href="https://www.instagram.com/moalaklouk"><i
-                class="fab fa-instagram" target="_blank"></i></a></li>
-         
-        </ul>
-      </div>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#about" class="nav__link">About</a>
+        <a href="#experience" class="nav__link">Experience</a>
+        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#skills" class="nav__link">Skills</a>
+        <a href="#contact" class="nav__link">Contact</a>
+        <a href="assets/cv/Mohammed-Alaklouk-CV.pdf" class="btn btn--primary btn--sm nav__cta" download>
+          <i class="fa-solid fa-arrow-down"></i> Download CV
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
     </div>
-    <div class="image">
-      <img draggable="false" class="tilt" src="./assets/images/hero1.jpg" alt="">
-    </div>
-  </section>
-  <!-- hero section ends -->
+  </header>
 
-
-  <!-- about section starts -->
-  <section class="about" id="about">
-    <h2 class="heading"><i class="fas fa-user-alt"></i> About <span>Me</span></h2>
-
-    <div class="row">
-
-      <div class="image">
-        <img draggable="false" class="tilt" src="./assets/images/profile2.jpg" alt="">
-      </div>
-      <div class="content">
-        <h3>I'm Mohammed</h3>
-        <span class="tag">Mobile Application Developer</span>
-
-        <p>
-
-          Mohammed Alaklouk is a Mobile Application Developer by flutter with more than 4 years of experience. He
-          specializes in creating big mobile applications for android and ios platforms, and He studied
-          software development at the Islamic University of Gaza. Mohammed has one year of experience in company work
-          and team works, and He has developed many apps like alwakar app, e-commerce app, hospital app, and news app.
-        </p>
-
-        <div class="box-container">
-          <div class="box">
-            <p><span> age: </span> 25 </p>
-            <p><span> phone : </span> +972 56-755-1436 </p>
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="status-pill reveal"><span class="status-dot"></span> Open to new opportunities</span>
+          <h1 class="hero__title reveal">
+            Hi, I'm Mohammed.<br>
+            I build <span class="gradient-text">mobile apps</span> people love to use.
+          </h1>
+          <p class="hero__lead reveal">
+            Mobile Application Developer specialising in <strong>Flutter</strong>. I've shipped
+            20+ Android &amp; iOS apps across restaurant tech, e‑commerce, logistics, healthcare,
+            legal and government services — built on Clean Architecture, MVVM and real‑time Firebase.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#projects" class="btn btn--primary">View my work <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="assets/cv/Mohammed-Alaklouk-CV.pdf" class="btn btn--ghost" download><i class="fa-regular fa-file-lines"></i> Download CV</a>
           </div>
-          <div class="box">
-            <p><span> email : </span> moh.alaklouk@gmail.com</p>
-            <p><span> place : </span> Palestine</p>
-          </div>
+          <ul class="socials reveal" aria-label="Social links">
+            <li><a href="https://www.linkedin.com/in/mohammedalaklouk" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+            <li><a href="https://github.com/MoAlaklouk" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+            <li><a href="mailto:moh.alaklouk@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+            <li><a href="https://wa.link/7n7bgm" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+            <li><a href="https://t.me/moAlaklouk" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a></li>
+          </ul>
         </div>
 
-        <div class="resumebtn">
-          <a href="https://docs.google.com/document/d/1QAJh3_KgFWs0MpZkyj_cFz5M9Mw66OABb5wXWbmqgQU/edit?usp=sharing" class="btn"><span>Resume / CV</span>
-            <i class="fas fa-chevron-right"></i>
-          </a>
+        <div class="hero__visual reveal">
+          <div class="portrait">
+            <img src="assets/img/profile.jpg" alt="Portrait of Mohammed Alaklouk" width="600" height="600">
+          </div>
+          <div class="float-card float-card--top">
+            <i class="fa-brands fa-android"></i><i class="fa-brands fa-apple"></i>
+            <span>Android &amp; iOS</span>
+          </div>
+          <div class="float-card float-card--bottom">
+            <span class="float-card__big">10K+</span>
+            <span>downloads on<br>Google Play</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="stats reveal">
+          <div class="stat"><dt>Years of experience</dt><dd><span data-count="6">6</span>+</dd></div>
+          <div class="stat"><dt>Apps built &amp; shipped</dt><dd><span data-count="20">20</span>+</dd></div>
+          <div class="stat"><dt>Downloads on top apps</dt><dd><span data-count="10">10</span>K+</dd></div>
+          <div class="stat"><dt>Average store rating</dt><dd><span data-count="4">4</span>+<i class="fa-solid fa-star"></i></dd></div>
+        </dl>
+      </div>
+      <div class="marquee" aria-label="Apps I've built">
+        <ul class="marquee__track"><li data-brand="wateen"><span class="mq-dot"></span>Wateen POS</li><li data-brand="wateen"><span class="mq-dot"></span>Wateen KDS</li><li data-brand="wateen"><span class="mq-dot"></span>Wateen CDS</li><li data-brand="wateen"><span class="mq-dot"></span>Wateen ODS</li><li data-brand="tachyon"><span class="mq-dot"></span>Tachyon Driver</li><li data-brand="almizan"><span class="mq-dot"></span>AlMizan</li><li data-brand="hunger"><span class="mq-dot"></span>Hunger Map</li><li data-brand="saudisale"><span class="mq-dot"></span>SaudiSale</li><li data-brand="ashl"><span class="mq-dot"></span>Ashl</li><li data-brand="tcode"><span class="mq-dot"></span>T Code</li><li data-brand="naqrah"><span class="mq-dot"></span>Naqrah</li><li data-brand="gaza"><span class="mq-dot"></span>Gaza Municipality</li><li data-brand="hospital"><span class="mq-dot"></span>Public Aid Hospital</li><li data-brand="mall"><span class="mq-dot"></span>Online Mall</li><li data-brand="webview"><span class="mq-dot"></span>Jameiatuk</li></ul>
+        <ul class="marquee__track" aria-hidden="true"><li data-brand="wateen"><span class="mq-dot"></span>Wateen POS</li><li data-brand="wateen"><span class="mq-dot"></span>Wateen KDS</li><li data-brand="wateen"><span class="mq-dot"></span>Wateen CDS</li><li data-brand="wateen"><span class="mq-dot"></span>Wateen ODS</li><li data-brand="tachyon"><span class="mq-dot"></span>Tachyon Driver</li><li data-brand="almizan"><span class="mq-dot"></span>AlMizan</li><li data-brand="hunger"><span class="mq-dot"></span>Hunger Map</li><li data-brand="saudisale"><span class="mq-dot"></span>SaudiSale</li><li data-brand="ashl"><span class="mq-dot"></span>Ashl</li><li data-brand="tcode"><span class="mq-dot"></span>T Code</li><li data-brand="naqrah"><span class="mq-dot"></span>Naqrah</li><li data-brand="gaza"><span class="mq-dot"></span>Gaza Municipality</li><li data-brand="hospital"><span class="mq-dot"></span>Public Aid Hospital</li><li data-brand="mall"><span class="mq-dot"></span>Online Mall</li><li data-brand="webview"><span class="mq-dot"></span>Jameiatuk</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 — About</span>
+          <h2 class="section-title">Engineering apps that scale, perform and last.</h2>
+        </div>
+        <div class="about__body">
+          <div class="about__text reveal">
+            <p>
+              I'm a Software Engineering graduate from the Islamic University of Gaza and a Flutter
+              developer currently working with <strong>Wateen</strong> and <strong>Tachyon</strong> in Riyadh, Saudi Arabia.
+            </p>
+            <p>
+              I care about clean, maintainable code and smooth user experiences. I've led the move to MVVM
+              across five production apps — improving maintainability by around 40% — and I've built
+              CI/CD pipelines that make releases fast and predictable.
+            </p>
+            <p>
+              I work comfortably in remote, Agile teams alongside backend engineers and UI/UX designers,
+              and I'm fluent in both Arabic and English.
+            </p>
+          </div>
+          <ul class="pillars reveal">
+            <li class="pillar">
+              <i class="fa-solid fa-layer-group"></i>
+              <div><h3>Clean Architecture</h3><p>MVVM, BLoC, Riverpod, Provider &amp; GetX — the right state management for the job.</p></div>
+            </li>
+            <li class="pillar">
+              <i class="fa-solid fa-bolt"></i>
+              <div><h3>Real-time features</h3><p>Firebase Auth, Firestore, Realtime Database, Storage and FCM push notifications.</p></div>
+            </li>
+            <li class="pillar">
+              <i class="fa-solid fa-gauge-high"></i>
+              <div><h3>Performance</h3><p>Faster load times, responsive UI and stable apps through profiling and testing.</p></div>
+            </li>
+            <li class="pillar">
+              <i class="fa-solid fa-code-branch"></i>
+              <div><h3>Reliable delivery</h3><p>Git workflows and CI/CD pipelines for consistent builds and continuous delivery.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Experience ============ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 — Experience</span>
+          <h2 class="section-title">Where I've worked</h2>
         </div>
 
-      </div>
-    </div>
-  </section>
-  <!-- about section ends -->
-
-  <!-- skills section starts -->
-  <section class="skills" id="skills">
-
-    <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
-
-    <div class="container">
-      <div class="row" id="skillsContainer">
-
-        <div class="bar">
-              <div class="info">
-                <img src="https://img.icons8.com/color/48/000000/adobe-xd.png"/>
-                <span>AdobeXD</span>
-              </div>
+        <ol class="timeline">
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">Jan 2025 — Present</span>
+              <span class="job__place"><i class="fa-solid fa-location-dot"></i> Riyadh, Saudi Arabia</span>
             </div>
-
-      </div>
-    </div>
-  </section>
-  <!-- skills section ends -->
-
-
-  <!-- education section starts -->
-  <section class="education" id="education">
-
-    <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
-
-    <p class="qoute">Education is not the learning of facts, but the training of the mind to think.</p>
-
-    <div class="box-container">
-
-      <div class="box">
-        <div class="image">
-          <img draggable="false" src="./assets/images/educat/college.jpg" alt="">
-        </div>
-        <div class="content">
-          <h3>Bachelor of Software Development</h3>
-          <p>Islamic University of Gaza | Gaza</p>
-          <h4>2019-2023 | Graduate</h4>
-        </div>
-      </div>
-
-      
-
-    </div>
-  </section>
-  <!-- education section ends -->
-
-
-  <!-- work project section starts -->
-  <section class="work" id="work">
-
-    <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
-
-    <div class="box-container">
-
-      <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/wateen.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Wateen App</h3>
-        </div>
-        <div class="desc">
-          <p>Wateen App is a mobile application that allows users to pay their water bills online.</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-      <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/tachyon.png" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Tachyon Driver </h3>
-        </div>
-        <div class="desc">
-          <p>Tachyon Driver App is a mobile application that allows drivers to track their orders and get notifications about new orders.</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-      <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/cover1.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Municipality of Gaza App</h3>
-        </div>
-        <div class="desc">
-          <p>Municipality of Gaza Mobile App is a mobile application that allows users to pay their water bills online.</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/cover2.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Coins app</h3>
-        </div>
-        <div class="desc">
-          <p>Coinz app brings all the crypto-related news from over 40 sources to a single screen so you can easily stay on top of the market.</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/cover3.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Public Aid Hospitals</h3>
-        </div>
-        <div class="desc">
-          <p>A special application to display the latest news of the hospital</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/work3.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Workout app</h3>
-        </div>
-        <div class="desc">
-          <p>Workout app .</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/work4.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Prayer Time</h3>
-        </div>
-        <div class="desc">
-          <p>Prayer Time .</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/work5.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Online Mall</h3>
-        </div>
-        <div class="desc">
-          <p>Online Mall .</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-     <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/Mockup.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>سعودي سيل</h3>
-        </div>
-        <div class="desc">
-          <p>suadi sale .</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-     <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/Mockup – 2.jpg" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>سعودي سيل</h3>
-        </div>
-        <div class="desc">
-          <p>suadi sale .</p>
-          <div class="btns">
-            <!-- <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a> -->
-            <!-- <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a> -->
-          </div>
-        </div>
-      </div>
-    </div>
-
-    </div>
-
-
-
-    </div>
-
-  </section>
-  <!-- work project section ends -->
-
-  <!-- experience section starts -->
-  <section class="experience" id="experience">
-
-    <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
-
-    <div class="timeline">
-      <div class="container right">
-        <div class="content">
-          <div class="tag">
-            <h2>Wateen Company</h2>
-          </div>
-          <div class="desc">
-            <h3>Flutter Developer</h3>
-            <p>Jan 2025 - present</p>
-          </div>
-        </div>
-      </div> <div class="container left">
-        <div class="content">
-          <div class="tag">
-            <h2>Tachyon Company</h2>
-          </div>
-          <div class="desc">
-            <h3>Flutter Developer</h3>
-            <p>Oct 2024 - present</p>
-          </div>
-        </div>
-      </div>
-      <div class="container right">
-        <div class="content">
-          <div class="tag">
-            <h2>Newline tech Company</h2>
-          </div>
-          <div class="desc">
-            <h3>Flutter Developer</h3>
-            <p>Mar 2020 - Oct 2023</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="container left">
-        <div class="content">
-          <div class="tag">
-            <h2>Municipality of Gaza Application</h2>
-          </div>
-          <div class="desc">
-            <h3>Android & ios by flutter</h3>
-            <p>Jun 2020 - Sep 2022</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="container right">
-        <div class="content">
-          <div class="tag">
-            <h2>Public Aid Hospitals </h2>
-          </div>
-          <div class="desc">
-            <h3>Android & ios by flutter</h3>
-            <p>Mar 2022 - Apr 2022</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="container left">
-        <div class="content">
-          <div class="tag">
-            <h2>Coinz Application</h2>
-          </div>
-          <div class="desc">
-            <h3>Android & ios by flutter</h3>
-            <p>Feb 2020 - Mar 2020</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="container right">
-        <div class="content">
-          <div class="tag">
-            <h2>Social Media Application</h2>
-          </div>
-          <div class="desc">
-            <h3>Android & ios by flutter</h3>
-            <p>Sep 2019 - Jan 2020</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="container left">
-        <div class="content">
-          <div class="tag">
-            <h2>E-commerce Application</h2>
-          </div>
-          <div class="desc">
-            <h3>Android & ios by flutter</h3>
-            <p>Aug 2019 - Sep 2019</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="morebtn">
-
-    </div>
-
-    </div>
-
-  </section>
-  <!-- experience section ends -->
-
-  <!-- contact section starts 
-  <section class="contact" id="contact">
-
-    <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
-
-    <div class="container">
-      <div class="content">
-        <div class="image-box">
-          <img draggable="false" src="./assets/images/contact1.png" alt="">
-        </div>
-        <form id="contact-form">
-
-          <div class="form-group">
-            <div class="field">
-              <input type="text" name="name" placeholder="Name" required>
-              <i class='fas fa-user'></i>
+            <div class="job__card">
+              <h3 class="job__role">Mobile App Developer (Flutter)</h3>
+              <p class="job__company">Wateen</p>
+              <ul class="job__points">
+                <li>Building Wateen's restaurant suite in Flutter: POS, Kitchen Display (KDS), Customer Display (CDS), Order Display (ODS) and the Wateen mobile app.</li>
+                <li>Offline-first POS with card-terminal payments, kitchen printing and real-time sync over SignalR.</li>
+                <li>Applying MVVM and Clean Architecture for maintainable, testable code.</li>
+                <li>Integrating RESTful APIs, third-party services and Firebase (Firestore, Auth, Realtime DB, FCM).</li>
+                <li>Optimising performance and UI responsiveness; debugging and testing for stability.</li>
+              </ul>
+              <ul class="tags"><li>Flutter</li><li>Riverpod</li><li>SignalR</li><li>Clean Architecture</li><li>Firebase</li><li>CI/CD</li></ul>
             </div>
-            <div class="field">
-              <input type="text" name="email" placeholder="Email" required>
-              <i class='fas fa-envelope'></i>
+          </li>
+
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">Oct 2024 — Present</span>
+              <span class="job__place"><i class="fa-solid fa-location-dot"></i> Riyadh, Saudi Arabia</span>
             </div>
-            <div class="field">
-              <input type="text" name="phone" placeholder="Phone">
-              <i class='fas fa-phone-alt'></i>
+            <div class="job__card">
+              <h3 class="job__role">Mobile App Developer (Flutter)</h3>
+              <p class="job__company">Tachyon</p>
+              <ul class="job__points">
+                <li>Develop and maintain high-performance Flutter apps, including the Tachyon Driver logistics app.</li>
+                <li>Build scalable, responsive UI components with a strong focus on UX and performance.</li>
+                <li>Implement Firebase Authentication, Firestore and FCM for real-time data and push notifications.</li>
+                <li>Ship reliably with Git and CI/CD pipelines alongside backend developers and designers.</li>
+              </ul>
+              <ul class="tags"><li>Flutter</li><li>MVVM</li><li>Google Maps</li><li>FCM</li><li>CI/CD</li></ul>
             </div>
-            <div class="message">
-              <textarea placeholder="Message" name="message" required></textarea>
-              <i class="fas fa-comment-dots"></i>
+          </li>
+
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">2025 — Present</span>
+              <span class="job__place"><i class="fa-solid fa-globe"></i> Remote</span>
             </div>
+            <div class="job__card">
+              <h3 class="job__role">Freelance Flutter Developer</h3>
+              <p class="job__company">Client projects — Saudi Arabia &amp; Oman</p>
+              <ul class="job__points">
+                <li>Built <strong>AlMizan</strong>, an Arabic-first legal marketplace for Oman, on Flutter + Supabase with realtime and push notifications.</li>
+                <li>Delivered <strong>Hunger Map</strong>, a voice-first restaurant discovery app for KSA with map-based AI search.</li>
+                <li>Shipped <strong>Ashl</strong> customer &amp; business marketplace apps, <strong>T Code</strong> (SwiftUI → Flutter migration) and the <strong>Naqrah</strong> clinic-booking platform.</li>
+                <li>Built three branded WebView apps with FCM push notifications for a client portfolio.</li>
+              </ul>
+              <ul class="tags"><li>Flutter</li><li>Supabase</li><li>React</li><li>RTL / i18n</li><li>FCM</li></ul>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">May 2024 — Jan 2025</span>
+              <span class="job__place"><i class="fa-solid fa-location-dot"></i> Gaza Strip, Palestine</span>
+            </div>
+            <div class="job__card">
+              <h3 class="job__role">IT Support Specialist (Volunteer)</h3>
+              <p class="job__company">Public Service Association</p>
+              <ul class="job__points">
+                <li>Resolved 50+ hardware and software issues, keeping operations running under war conditions.</li>
+                <li>Upgraded network infrastructure, reducing downtime by 40% during emergency periods.</li>
+                <li>Introduced monitoring for healthcare systems serving 1,500+ patients daily, cutting failure response time by 40%.</li>
+              </ul>
+              <ul class="tags"><li>Networking</li><li>Monitoring</li><li>IT Support</li></ul>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">Jan 2022 — Oct 2023</span>
+              <span class="job__place"><i class="fa-solid fa-location-dot"></i> Gaza Strip, Palestine</span>
+            </div>
+            <div class="job__card">
+              <h3 class="job__role">Mobile App Developer (Flutter)</h3>
+              <p class="job__company">Newline</p>
+              <ul class="job__points">
+                <li>Developed <strong>SaudiSale</strong>, a vehicle marketplace with advanced search and dealer directories — 10K+ downloads.</li>
+                <li>Engineered the <strong>Gaza Municipality</strong> app for reporting service issues and paying bills (+30% engagement).</li>
+                <li>Built the <strong>Public Aid Hospital</strong> app with appointments, records and automated reminders (+50% engagement).</li>
+                <li>Led MVVM adoption across five apps, improving maintainability by ~40%.</li>
+              </ul>
+              <ul class="tags"><li>Flutter</li><li>Firebase</li><li>MVVM</li><li>REST</li></ul>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">Jun 2020 — Mar 2021</span>
+              <span class="job__place"><i class="fa-solid fa-location-dot"></i> Gaza Strip, Palestine</span>
+            </div>
+            <div class="job__card">
+              <h3 class="job__role">Mobile App Developer (Flutter)</h3>
+              <p class="job__company">Consulting</p>
+              <ul class="job__points">
+                <li>Optimised API integrations in a Shop app, reducing response times by 30%.</li>
+                <li>Added advanced filtering and secure payments to the Online Mall app (+25% transactions).</li>
+                <li>Rebuilt the Alkanz school-management app and extended a News app with personalised, offline feeds.</li>
+              </ul>
+              <ul class="tags"><li>Flutter</li><li>MySQL</li><li>Firebase</li><li>Payments</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="eyebrow">03 — Projects</span>
+            <h2 class="section-title">Apps that ship, <span class="gradient-text gradient-text--animated">and get used.</span></h2>
           </div>
-          <div class="button-area">
-            <button type="submit">
-              Submit <i class="fa fa-paper-plane"></i></button>
+          <p class="section-sub">Production apps for restaurants, logistics, marketplaces, healthcare and government — built end to end in Flutter.</p>
+        </div>
+
+        <div class="showcase reveal" id="showcase">
+          <div class="sc-tabs" role="tablist" aria-label="Featured apps">
+            <button class="sc-tab" role="tab" id="tab-wateen" aria-controls="panel-wateen" aria-selected="true" tabindex="0" data-brand="wateen">
+              <span class="sc-tab__dot"></span>
+              <span class="sc-tab__text"><strong>Wateen Suite</strong><small>Restaurant & Retail Platform · POS · KDS · CDS · ODS</small></span>
+              <span class="sc-tab__bar"><span></span></span>
+            </button>
+            <button class="sc-tab" role="tab" id="tab-tachyon" aria-controls="panel-tachyon" aria-selected="false" tabindex="-1" data-brand="tachyon">
+              <span class="sc-tab__dot"></span>
+              <span class="sc-tab__text"><strong>Tachyon Driver</strong><small>Logistics · Driver app</small></span>
+              <span class="sc-tab__bar"><span></span></span>
+            </button>
+            <button class="sc-tab" role="tab" id="tab-saudisale" aria-controls="panel-saudisale" aria-selected="false" tabindex="-1" data-brand="saudisale">
+              <span class="sc-tab__dot"></span>
+              <span class="sc-tab__text"><strong>SaudiSale</strong><small>Marketplace · 10K+ downloads</small></span>
+              <span class="sc-tab__bar"><span></span></span>
+            </button>
+            <button class="sc-tab" role="tab" id="tab-gaza" aria-controls="panel-gaza" aria-selected="false" tabindex="-1" data-brand="gaza">
+              <span class="sc-tab__dot"></span>
+              <span class="sc-tab__text"><strong>Gaza Municipality</strong><small>Government services · Android & iOS</small></span>
+              <span class="sc-tab__bar"><span></span></span>
+            </button>
+            <button class="sc-tab" role="tab" id="tab-mall" aria-controls="panel-mall" aria-selected="false" tabindex="-1" data-brand="mall">
+              <span class="sc-tab__dot"></span>
+              <span class="sc-tab__text"><strong>Online Mall</strong><small>E-commerce · Multi-vendor</small></span>
+              <span class="sc-tab__bar"><span></span></span>
+            </button>
           </div>
-        </form>
-      </div>
-    </div>
-  </section>
-contact section ends -->
+          <div class="sc-stage">
+          <article class="sc-panel is-active" role="tabpanel" id="panel-wateen" aria-labelledby="tab-wateen" data-brand="wateen">
+            <div class="sc-visual">
+              <span class="sc-orb sc-orb--1"></span><span class="sc-orb sc-orb--2"></span>
+              <img src="assets/img/wateen.jpg" alt="Wateen app screens" loading="eager">
+            </div>
+            <div class="sc-info">
+              <span class="project__cat">Restaurant & Retail Platform · POS · KDS · CDS · ODS</span>
+              <h3 class="sc-title">Wateen Restaurant Suite</h3>
+              <p>A family of connected Flutter apps that run a restaurant end to end — all synced in real time with the same POS backend.</p>
+              <ul class="suite-chips">
+                    <li><b>POS</b> Offline-first sales, card terminal &amp; kitchen printing</li>
+                    <li><b>KDS</b> Kitchen display with live orders over SignalR</li>
+                    <li><b>CDS</b> Customer display — order, rewards &amp; split payment</li>
+                    <li><b>ODS</b> Order board for <i>Preparing</i> / <i>Ready</i></li>
+                    <li><b>Mobile</b> Inventory &amp; sales reports on the go</li>
+                  </ul>
+              <ul class="tags"><li>Flutter</li><li>Riverpod</li><li>SignalR</li><li>Offline-first</li><li>Payments</li></ul>
+              <a class="project__link" href="https://play.google.com/store/apps/details?id=com.wateen.app" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Wateen on Google Play</a>
+            </div>
+          </article>
+          <article class="sc-panel" role="tabpanel" id="panel-tachyon" aria-labelledby="tab-tachyon" data-brand="tachyon">
+            <div class="sc-visual">
+              <span class="sc-orb sc-orb--1"></span><span class="sc-orb sc-orb--2"></span>
+              <img src="assets/img/tachyon.jpg" alt="Tachyon Driver app screens" loading="lazy">
+            </div>
+            <div class="sc-info">
+              <span class="project__cat">Logistics · Driver app</span>
+              <h3 class="sc-title">Tachyon Driver</h3>
+              <p>Freight driver app to manage current, upcoming and past loads, with live navigation to loading points, incident reporting and four languages (EN, AR, Hindi, Urdu).</p>
+              
+              <ul class="tags"><li>Flutter</li><li>Google Maps</li><li>FCM</li><li>i18n</li></ul>
+              <a class="project__link" href="https://play.google.com/store/apps/details?id=com.tachyonhub.tachyondriverapp" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play</a>
+            </div>
+          </article>
+          <article class="sc-panel" role="tabpanel" id="panel-saudisale" aria-labelledby="tab-saudisale" data-brand="saudisale">
+            <div class="sc-visual">
+              <span class="sc-orb sc-orb--1"></span><span class="sc-orb sc-orb--2"></span>
+              <img src="assets/img/saudisale.jpg" alt="SaudiSale app screens" loading="lazy">
+            </div>
+            <div class="sc-info">
+              <span class="project__cat">Marketplace · 10K+ downloads</span>
+              <h3 class="sc-title">SaudiSale</h3>
+              <p>Vehicle marketplace with advanced search filters, brand browsing, dealer directories and OTP sign-in — over 10K downloads on Google Play.</p>
+              
+              <ul class="tags"><li>Flutter</li><li>Firebase</li><li>REST</li></ul>
+              <a class="project__link" href="https://play.google.com/store/apps/details?id=com.saudisale" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play</a>
+            </div>
+          </article>
+          <article class="sc-panel" role="tabpanel" id="panel-gaza" aria-labelledby="tab-gaza" data-brand="gaza">
+            <div class="sc-visual">
+              <span class="sc-orb sc-orb--1"></span><span class="sc-orb sc-orb--2"></span>
+              <img src="assets/img/gaza-municipality.jpg" alt="Gaza Municipality app screens" loading="lazy">
+            </div>
+            <div class="sc-info">
+              <span class="project__cat">Government services · Android & iOS</span>
+              <h3 class="sc-title">Gaza Municipality</h3>
+              <p>Lets residents report service issues, follow municipal news, browse service guides and pay bills — engagement up 30%.</p>
+              
+              <ul class="tags"><li>Flutter</li><li>REST</li><li>RTL</li></ul>
+              <a class="project__link" href="https://play.google.com/store/apps/details?id=gaza.mincipality" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play</a>
+            </div>
+          </article>
+          <article class="sc-panel" role="tabpanel" id="panel-mall" aria-labelledby="tab-mall" data-brand="mall">
+            <div class="sc-visual">
+              <span class="sc-orb sc-orb--1"></span><span class="sc-orb sc-orb--2"></span>
+              <img src="assets/img/online-mall.jpg" alt="Online Mall app screens" loading="lazy">
+            </div>
+            <div class="sc-info">
+              <span class="project__cat">E-commerce · Multi-vendor</span>
+              <h3 class="sc-title">Online Mall</h3>
+              <p>Multi-vendor shopping for groceries and restaurants with advanced filtering, offers and secure payments — transactions up 25%.</p>
+              
+              <ul class="tags"><li>Flutter</li><li>REST</li><li>Payments</li></ul>
+              
+            </div>
+          </article>
+          </div>
+        </div>
 
+        <h3 class="subhead reveal">Recent projects</h3>
+        <div class="minis">
+          <article class="mini glow-card reveal" data-brand="almizan">
+            <span class="mini__icon"><i class="fa-solid fa-scale-balanced"></i></span>
+            <span class="project__cat">LegalTech · Oman</span>
+            <h4>AlMizan</h4>
+            <p>Marketplace connecting clients with law offices in Oman. Arabic-first bilingual app with OTP sign-in, real-time updates and push notifications.</p>
+            <ul class="tags"><li>Flutter</li><li>Supabase</li><li>Realtime</li><li>FCM</li></ul>
+          </article>
+          <article class="mini glow-card reveal" data-brand="hunger">
+            <span class="mini__icon"><i class="fa-solid fa-map-location-dot"></i></span>
+            <span class="project__cat">Food discovery · KSA</span>
+            <h4>Hunger Map</h4>
+            <p>Voice-first restaurant discovery for Saudi Arabia — ask for what you crave and explore nearby places on an interactive map powered by AI search.</p>
+            <ul class="tags"><li>Flutter</li><li>Maps</li><li>AI search</li><li>Supabase</li></ul>
+          </article>
+          <article class="mini glow-card reveal" data-brand="ashl">
+            <span class="mini__icon"><i class="fa-solid fa-store"></i></span>
+            <span class="project__cat">E-commerce · 2 apps</span>
+            <h4>Ashl &amp; Ashl Business</h4>
+            <p>Customer and seller marketplace apps: shops, cart &amp; checkout, wallet, custom &amp; service orders, returns and in-app chat.</p>
+            <ul class="tags"><li>Flutter</li><li>REST</li><li>Android &amp; iOS</li></ul>
+          </article>
+          <article class="mini glow-card reveal" data-brand="tcode">
+            <span class="mini__icon"><i class="fa-solid fa-tags"></i></span>
+            <span class="project__cat">Local offers · Madinah</span>
+            <h4>T Code</h4>
+            <p>Arabic RTL app for nearby offers in Madinah, migrated from SwiftUI to Flutter — location sorting, favourites, maps and one-tap calls.</p>
+            <ul class="tags"><li>Flutter</li><li>Supabase</li><li>Provider</li><li>Geolocation</li></ul>
+          </article>
+          <article class="mini glow-card reveal" data-brand="naqrah">
+            <span class="mini__icon"><i class="fa-solid fa-stethoscope"></i></span>
+            <span class="project__cat">Healthcare · Oman</span>
+            <h4>Naqrah — Clinic Booking</h4>
+            <p>Book appointments with clinics and doctors, with loyalty rewards, notifications and profiles — a web platform plus a native mobile app.</p>
+            <ul class="tags"><li>React</li><li>Supabase</li><li>Flutter</li><li>FCM</li></ul>
+          </article>
+          <article class="mini glow-card reveal" data-brand="webview">
+            <span class="mini__icon"><i class="fa-solid fa-mobile-button"></i></span>
+            <span class="project__cat">Client apps · 3 apps</span>
+            <h4>Jameiatuk &amp; WebView Apps</h4>
+            <p>Three branded apps (including Jameiatuk and Naqrah) wrapping web platforms in a native shell with foreground &amp; background push notifications.</p>
+            <ul class="tags"><li>Flutter</li><li>WebView</li><li>FCM</li></ul>
+          </article>
+        </div>
 
-  <!-- footer section starts -->
-  <section class="footer">
-
-    <div class="box-container">
-
-      <div class="box">
-        <h3>MoAlaklouk Portfolio</h3>
-        <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br /> <br /> Keep Rising
-          🚀. Connect with me over live chat!</p>
-      </div>
-
-      <div class="box">
-        <h3>quick links</h3>
-        <a href="#home"><i class="fas fa-chevron-circle-right"></i> home</a>
-        <a href="#about"><i class="fas fa-chevron-circle-right"></i> about</a>
-        <a href="#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
-        <a href="#education"><i class="fas fa-chevron-circle-right"></i> education</a>
-        <a href="#work"><i class="fas fa-chevron-circle-right"></i> work</a>
-        <a href="#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>
-      </div>
-
-      <div class="box">
-        <h3>contact info</h3>
-        <p> <i class="fas fa-phone"></i>+972 56-755-1436</p>
-        <p> <i class="fas fa-envelope"></i>moh.alaklouk@gmail.com</p>
-        <p> <i class="fas fa-map-marked-alt"></i>Palestine</p>
-        <div class="share">
-
-          <!-- <a href="https://www.linkedin.com/in/jigar-sable" class="fab fa-linkedin" aria-label="LinkedIn"
-            target="_blank"></a> --><i class="fa-brands fa-whatsapp"></i>
-          <a href="https://github.com/MoAlaklouk" class="fab fa-github" aria-label="GitHub" target="_blank"></a>
-          <a href="mailto:moh.alaklouk@gmail.com" class="fas fa-envelope" aria-label="Mail" target="_blank"></a>
-          <a href="https://wa.link/7n7bgm" class="fab fa-whatsapp" aria-label="WhatsApp" target="_blank"></a>
-          <a href="https://t.me/moAlaklouk" class="fab fa-telegram-plane" aria-label="Telegram" target="_blank"></a>
+        <h3 class="subhead reveal">More published apps</h3>
+        <div class="projects projects--compact">
+          <article class="project glow-card reveal" data-brand="hospital">
+            <div class="project__media"><img src="assets/img/public-aid-hospital.jpg" alt="Public Aid Hospital app screens" loading="lazy"></div>
+            <div class="project__body">
+              <span class="project__cat">Healthcare</span>
+              <h3 class="project__title">Public Aid Hospital</h3>
+              <p>Appointments, patient records and automated reminders — patient engagement up 50%.</p>
+            </div>
+          </article>
+          <article class="project glow-card reveal" data-brand="prayer">
+            <div class="project__media"><img src="assets/img/prayer-time.jpg" alt="Prayer Time app screens" loading="lazy"></div>
+            <div class="project__body">
+              <span class="project__cat">Lifestyle · 5K+ downloads</span>
+              <h3 class="project__title">Prayer Time</h3>
+              <p>Accurate prayer times and Qibla direction based on the user's location.</p>
+            </div>
+          </article>
+          <article class="project glow-card reveal" data-brand="workout">
+            <div class="project__media"><img src="assets/img/workout.jpg" alt="Workout app screens" loading="lazy"></div>
+            <div class="project__body">
+              <span class="project__cat">Health &amp; fitness</span>
+              <h3 class="project__title">Workout</h3>
+              <p>Customisable routines with progress tracking — engagement up 25%.</p>
+            </div>
+          </article>
+          <article class="project glow-card reveal" data-brand="coinz">
+            <div class="project__media"><img src="assets/img/coinz.jpg" alt="Coinz app screens" loading="lazy"></div>
+            <div class="project__body">
+              <span class="project__cat">Finance · News</span>
+              <h3 class="project__title">Coinz</h3>
+              <p>Crypto news from 40+ sources in a single, easy-to-follow feed.</p>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 — Skills</span>
+          <h2 class="section-title">Tools I work with</h2>
+        </div>
+
+        <div class="skills">
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-mobile-screen"></i> Mobile &amp; Frameworks</h3>
+            <ul class="chips"><li>Flutter</li><li>Android</li><li>iOS</li><li>MVVM</li><li>Clean Architecture</li><li>Google Maps</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-diagram-project"></i> State Management</h3>
+            <ul class="chips"><li>Riverpod</li><li>BLoC</li><li>Provider</li><li>GetX</li><li>GoRouter</li><li>Dio</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-fire"></i> Backend &amp; Services</h3>
+            <ul class="chips"><li>RESTful APIs</li><li>Supabase</li><li>SignalR</li><li>Firebase Auth</li><li>Firestore</li><li>Realtime Database</li><li>FCM</li><li>Storage</li><li>MySQL</li><li>Oracle</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-code"></i> Languages</h3>
+            <ul class="chips"><li>Dart</li><li>Swift</li><li>Java</li><li>JavaScript</li><li>TypeScript / React</li><li>Python</li><li>SQL</li><li>HTML/CSS</li><li>XML</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools &amp; Workflow</h3>
+            <ul class="chips"><li>Git</li><li>GitHub</li><li>GitLab</li><li>Bitbucket Pipelines</li><li>CI/CD</li><li>Agile / Scrum</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-desktop"></i> Operating Systems</h3>
+            <ul class="chips"><li>macOS</li><li>Windows</li><li>Linux</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Education / Awards / Languages ============ -->
+    <section class="section section--tight">
+      <div class="container credentials">
+        <div class="cred reveal">
+          <span class="cred__icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span class="eyebrow">Education</span>
+          <h3>B.Sc. Software Engineering</h3>
+          <p>Islamic University of Gaza</p>
+          <p class="muted">2019 — 2023 · Gaza Strip, Palestine</p>
+        </div>
+        <div class="cred reveal">
+          <span class="cred__icon"><i class="fa-solid fa-award"></i></span>
+          <span class="eyebrow">Award</span>
+          <h3>Certificate of Appreciation</h3>
+          <p>Newline Company</p>
+          <p class="muted">For outstanding contributions and support · Oct 2023</p>
+        </div>
+        <div class="cred reveal">
+          <span class="cred__icon"><i class="fa-solid fa-language"></i></span>
+          <span class="eyebrow">Languages</span>
+          <div class="lang"><span>Arabic</span><span class="muted">Native</span></div>
+          <div class="meter"><span style="width:100%"></span></div>
+          <div class="lang"><span>English</span><span class="muted">Proficient</span></div>
+          <div class="meter"><span style="width:80%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <div class="contact__intro">
+            <span class="eyebrow">05 — Contact</span>
+            <h2 class="section-title">Let's build your next app together.</h2>
+            <p>I'm open to full-time roles, freelance projects and collaborations. The quickest way to reach me is by email or WhatsApp.</p>
+            <div class="hero__actions">
+              <a href="mailto:moh.alaklouk@gmail.com" class="btn btn--primary"><i class="fa-solid fa-paper-plane"></i> Send an email</a>
+              <a href="assets/cv/Mohammed-Alaklouk-CV.pdf" class="btn btn--ghost" download><i class="fa-regular fa-file-lines"></i> Download CV</a>
+            </div>
+          </div>
+          <ul class="contact__list">
+            <li>
+              <a href="mailto:moh.alaklouk@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+                <span><small>Email</small>moh.alaklouk@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.link/7n7bgm" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span><small>Phone / WhatsApp</small>+972 56 755 1436</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/mohammedalaklouk" target="_blank" rel="noopener">
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span><small>LinkedIn</small>in/mohammedalaklouk</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/MoAlaklouk" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github"></i>
+                <span><small>GitHub</small>github.com/MoAlaklouk</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Mohammed Alaklouk. Built with care.</p>
+      <a href="#home" class="footer__top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
     </div>
+  </footer>
 
-    <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a
-        href="https://www.linkedin.com/in/jigar-sable"> MohAlaklouk</a></h1>
-
-  </section>
-  <!-- footer section ends -->
-
-
-  <!-- scroll top btn -->
-  <a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
-  <!-- scroll back to top -->
-
-
-  <!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-  <!-- jquery cdn -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
-    integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-  <!-- typed.js cdn -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js"
-    integrity="sha512-1KbKusm/hAtkX5FScVR5G36wodIMnVd/aP04af06iyQTkD17szAMGNmxfNH+tEuFp3Og/P5G32L1qEC47CZbUQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-  <!-- particle.js links -->
-  <script src="./assets/js/particles.min.js"></script>
-  <script src="./assets/js/app.js"></script>
-
-  <!-- vanilla tilt.js links -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"
-    integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-  <!-- scroll reveal anim -->
-  <script src="https://unpkg.com/scrollreveal"></script>
-
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
-  <!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
-
-  <script src="./assets/js/script.js"></script>
-
+  <script src="assets/js/main.js" defer></script>
 </body>
-
 </html>
