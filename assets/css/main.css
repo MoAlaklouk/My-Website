@@ -731,12 +731,15 @@ strong { color: var(--text); font-weight: 600; }
 [data-brand="prayer"]    { --b1: #a78bfa; --b2: #22d3ee; }
 [data-brand="workout"]   { --b1: #7c5cff; --b2: #38bdf8; }
 [data-brand="coinz"]     { --b1: #fbbf24; --b2: #22c55e; }
-[data-brand="almizan"]   { --b1: #eab308; --b2: #6366f1; }
-[data-brand="hunger"]    { --b1: #fb923c; --b2: #ef4444; }
-[data-brand="ashl"]      { --b1: #22d3ee; --b2: #6366f1; }
-[data-brand="tcode"]     { --b1: #f472b6; --b2: #fb923c; }
+[data-brand="ashl"]      { --b1: #e879f9; --b2: #f97316; }
+[data-brand="ashlbiz"]   { --b1: #c084fc; --b2: #f59e0b; }
+[data-brand="tcode"]     { --b1: #4ade80; --b2: #f97316; }
 [data-brand="naqrah"]    { --b1: #2dd4bf; --b2: #0ea5e9; }
-[data-brand="webview"]   { --b1: #c084fc; --b2: #ec4899; }
+[data-brand="jameiatuk"] { --b1: #e0b35a; --b2: #14b8a6; }
+[data-brand="pos"]       { --b1: #a78bfa; --b2: #f59e0b; }
+[data-brand="kds"]       { --b1: #4ade80; --b2: #8b5cf6; }
+[data-brand="cds"]       { --b1: #c084fc; --b2: #ec4899; }
+[data-brand="ods"]       { --b1: #22c55e; --b2: #a78bfa; }
 
 .gradient-text--animated {
   background: linear-gradient(90deg, var(--accent), var(--accent-2), #a78bfa, var(--accent));
@@ -799,16 +802,37 @@ strong { color: var(--text); font-weight: 600; }
   gap: 24px;
   align-items: start;
 }
-.sc-tabs { display: grid; gap: 8px; position: sticky; top: calc(var(--header-h) + 24px); }
+.sc-tabs {
+  display: grid;
+  gap: 6px;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  max-height: calc(100vh - var(--header-h) - 48px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 8px 2px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.sc-group {
+  padding: 14px 4px 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.sc-group:first-child { padding-top: 0; }
 .sc-tab {
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  padding: 16px 18px;
-  border-radius: 16px;
+  padding: 11px 14px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
@@ -826,15 +850,15 @@ strong { color: var(--text); font-weight: 600; }
     var(--surface);
 }
 .sc-tab__dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--b1), var(--b2));
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--b1) 18%, transparent);
 }
 .sc-tab__text { display: grid; line-height: 1.35; }
-.sc-tab__text strong { font-family: var(--font-display); font-size: 16px; }
-.sc-tab__text small { color: var(--muted); font-size: 13px; }
+.sc-tab__text strong { font-family: var(--font-display); font-size: 15px; }
+.sc-tab__text small { color: var(--muted); font-size: 12px; }
 .sc-tab__bar {
   position: absolute;
   left: 0;
@@ -941,6 +965,8 @@ strong { color: var(--text); font-weight: 600; }
   align-content: start;
 }
 .sc-info .project__cat { color: var(--b1); }
+.sc-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sc-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
 [data-brand="saudisale"] .sc-info .project__cat { color: #bef264; }
 .sc-title {
   font-size: clamp(24px, 2.6vw, 32px);
@@ -1042,7 +1068,9 @@ strong { color: var(--text); font-weight: 600; }
     padding-bottom: 6px;
     scrollbar-width: none;
   }
+  .sc-tabs { max-height: none; overflow-y: hidden; padding: 0 0 6px; }
   .sc-tabs::-webkit-scrollbar { display: none; }
+  .sc-group { display: none; }
   .sc-tab { flex: none; width: auto; scroll-snap-align: start; padding: 12px 16px; }
   .sc-tab:hover { transform: none; }
   .sc-panel:not(.is-active) { display: none; }
@@ -1101,7 +1129,8 @@ strong { color: var(--text); font-weight: 600; }
   .stat dd { font-size: 28px; }
   .section { padding-top: 84px; }
   .skills, .minis, .projects--compact { grid-template-columns: 1fr; }
-  .sc-visual { aspect-ratio: 4 / 3; padding: 20px; }
+  .sc-visual { aspect-ratio: auto; padding: 16px; }
+  .sc-visual img { width: 100%; border-radius: 10px; }
   .sc-info { padding: 22px 20px 24px; }
   .suite-chips { grid-template-columns: 1fr; }
   .sc-tab__text small { display: none; }

@@ -77,6 +77,7 @@
     var current = 0;
     var timer = null;
     var hovering = false;
+    var focused = false;
     var inView = false;
     var remaining = DURATION;
     var startedAt = 0;
@@ -96,10 +97,16 @@
       });
       panels.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
       if (focus) tabs[current].focus();
-      // keep active tab visible in the horizontal (mobile) tab strip
+      // keep the active tab visible inside the (scrollable) tab list
       var strip = tabs[current].parentNode;
-      if (strip.scrollWidth > strip.clientWidth) {
-        strip.scrollTo({ left: tabs[current].offsetLeft - 20, behavior: reduceMotion ? 'auto' : 'smooth' });
+      var tr = tabs[current].getBoundingClientRect();
+      var sr = strip.getBoundingClientRect();
+      var behavior = reduceMotion ? 'auto' : 'smooth';
+      if (strip.scrollWidth > strip.clientWidth + 1 && (tr.left < sr.left || tr.right > sr.right)) {
+        strip.scrollTo({ left: strip.scrollLeft + tr.left - sr.left - 20, behavior: behavior });
+      }
+      if (strip.scrollHeight > strip.clientHeight + 1 && (tr.top < sr.top || tr.bottom > sr.bottom)) {
+        strip.scrollTo({ top: strip.scrollTop + tr.top - sr.top - 40, behavior: behavior });
       }
       remaining = DURATION;
       schedule();
@@ -108,7 +115,7 @@
     function stop() { clearTimeout(timer); timer = null; }
     function schedule() {
       stop();
-      if (reduceMotion || hovering || !inView) return;
+      if (reduceMotion || hovering || focused || !inView) return;
       startedAt = Date.now();
       timer = setTimeout(function () { select(current + 1); }, remaining);
     }
@@ -118,6 +125,7 @@
       showcase.classList.add('is-paused');
     }
     function resume() {
+      if (hovering || focused) return;
       showcase.classList.remove('is-paused');
       schedule();
     }
@@ -131,11 +139,20 @@
         if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
       });
     });
-    showcase.addEventListener('mouseenter', function () { hovering = true; pause(); });
-    showcase.addEventListener('mouseleave', function () { hovering = false; resume(); });
-    showcase.addEventListener('focusin', function () { hovering = true; pause(); });
+    // Pause only while a mouse rests on the open project (not the tab list),
+    // or while keyboard focus is inside. Clicks and taps never freeze it.
+    var stage = showcase.querySelector('.sc-stage');
+    stage.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') { hovering = true; pause(); }
+    });
+    stage.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') { hovering = false; resume(); }
+    });
+    showcase.addEventListener('focusin', function (e) {
+      if (e.target.matches(':focus-visible')) { focused = true; pause(); }
+    });
     showcase.addEventListener('focusout', function (e) {
-      if (!showcase.contains(e.relatedTarget)) { hovering = false; resume(); }
+      if (focused && !showcase.contains(e.relatedTarget)) { focused = false; resume(); }
     });
 
     if ('IntersectionObserver' in window) {
