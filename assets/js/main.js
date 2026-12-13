@@ -76,7 +76,6 @@
     var DURATION = 7000;
     var current = 0;
     var timer = null;
-    var hovering = false;
     var focused = false;
     var inView = false;
     var remaining = DURATION;
@@ -115,7 +114,7 @@
     function stop() { clearTimeout(timer); timer = null; }
     function schedule() {
       stop();
-      if (reduceMotion || hovering || focused || !inView) return;
+      if (reduceMotion || focused || !inView) return;
       startedAt = Date.now();
       timer = setTimeout(function () { select(current + 1); }, remaining);
     }
@@ -125,7 +124,7 @@
       showcase.classList.add('is-paused');
     }
     function resume() {
-      if (hovering || focused) return;
+      if (focused) return;
       showcase.classList.remove('is-paused');
       schedule();
     }
@@ -139,15 +138,8 @@
         if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
       });
     });
-    // Pause only while a mouse rests on the open project (not the tab list),
-    // or while keyboard focus is inside. Clicks and taps never freeze it.
-    var stage = showcase.querySelector('.sc-stage');
-    stage.addEventListener('pointerenter', function (e) {
-      if (e.pointerType === 'mouse') { hovering = true; pause(); }
-    });
-    stage.addEventListener('pointerleave', function (e) {
-      if (e.pointerType === 'mouse') { hovering = false; resume(); }
-    });
+    // Autoplay keeps running on hover, clicks and taps; it pauses only while
+    // keyboard focus is inside, so keyboard users can read a project.
     showcase.addEventListener('focusin', function (e) {
       if (e.target.matches(':focus-visible')) { focused = true; pause(); }
     });

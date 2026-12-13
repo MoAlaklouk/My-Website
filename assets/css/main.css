@@ -415,7 +415,9 @@ strong { color: var(--text); font-weight: 600; }
   gap: 56px;
 }
 .about__text { display: grid; gap: 18px; align-content: start; color: var(--muted); font-size: 17px; }
-.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.about__text .about__lead { color: var(--text); font-size: 19px; line-height: 1.6; }
+.about__text strong { color: var(--text); }
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: start; position: sticky; top: calc(var(--header-h) + 32px); }
 .pillar {
   padding: 22px;
   border-radius: var(--radius);
@@ -601,12 +603,14 @@ strong { color: var(--text); font-weight: 600; }
 .mini .tags { margin-top: auto; padding-top: 6px; }
 
 /* ---------- Skills ---------- */
+/* masonry: each card is as tall as its content, no row gaps */
 .skills {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  columns: 3;
+  column-gap: 20px;
 }
 .skill-group {
+  break-inside: avoid;
+  margin-bottom: 20px;
   padding: 24px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -731,6 +735,7 @@ strong { color: var(--text); font-weight: 600; }
 [data-brand="prayer"]    { --b1: #a78bfa; --b2: #22d3ee; }
 [data-brand="workout"]   { --b1: #7c5cff; --b2: #38bdf8; }
 [data-brand="coinz"]     { --b1: #fbbf24; --b2: #22c55e; }
+[data-brand="almizan"]   { --b1: #e0b33a; --b2: #3b5bdb; }
 [data-brand="ashl"]      { --b1: #e879f9; --b2: #f97316; }
 [data-brand="ashlbiz"]   { --b1: #c084fc; --b2: #f59e0b; }
 [data-brand="tcode"]     { --b1: #4ade80; --b2: #f97316; }
@@ -798,32 +803,27 @@ strong { color: var(--text); font-weight: 600; }
 }
 .showcase {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: 210px minmax(0, 1fr) 210px;
+  grid-template-areas: "start stage end";
+  gap: 20px;
+  align-items: stretch;
 }
+.sc-tabs--start { grid-area: start; }
+.sc-tabs--end { grid-area: end; }
+.sc-stage { grid-area: stage; }
+/* both lists fill the stage height, so every app is visible without scrolling */
 .sc-tabs {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 6px;
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-  max-height: calc(100vh - var(--header-h) - 48px);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 2px 8px 2px 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
 }
-.sc-group {
-  padding: 14px 4px 4px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+.sc-tabs .sc-tab { flex: 1 0 auto; }
+.sc-sep {
+  flex: none;
+  height: 1px;
+  margin: 6px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
 }
-.sc-group:first-child { padding-top: 0; }
 .sc-tab {
   position: relative;
   display: grid;
@@ -831,7 +831,7 @@ strong { color: var(--text); font-weight: 600; }
   align-items: center;
   gap: 12px;
   width: 100%;
-  padding: 11px 14px;
+  padding: 8px 12px;
   border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -843,6 +843,7 @@ strong { color: var(--text); font-weight: 600; }
   transition: border-color .3s, background .3s, transform .3s var(--ease);
 }
 .sc-tab:hover { transform: translateX(4px); border-color: var(--border-strong); }
+.sc-tabs--start .sc-tab:hover { transform: translateX(-4px); }
 .sc-tab[aria-selected="true"] {
   border-color: color-mix(in srgb, var(--b1) 55%, transparent);
   background:
@@ -857,8 +858,9 @@ strong { color: var(--text); font-weight: 600; }
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--b1) 18%, transparent);
 }
 .sc-tab__text { display: grid; line-height: 1.35; }
-.sc-tab__text strong { font-family: var(--font-display); font-size: 15px; }
-.sc-tab__text small { color: var(--muted); font-size: 12px; }
+.sc-tab__text strong { font-family: var(--font-display); font-size: 14.5px; }
+.sc-tab__text small { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-tab__text { min-width: 0; }
 .sc-tab__bar {
   position: absolute;
   left: 0;
@@ -881,6 +883,8 @@ strong { color: var(--text); font-weight: 600; }
 .sc-stage { display: grid; }
 .sc-panel {
   grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
   position: relative;
   border-radius: 24px;
   background: var(--bg-2);
@@ -909,6 +913,7 @@ strong { color: var(--text); font-weight: 600; }
 
 .sc-visual {
   position: relative;
+  flex: 1 0 auto;
   aspect-ratio: 16 / 8.2;
   display: grid;
   place-items: center;
@@ -979,6 +984,22 @@ strong { color: var(--text); font-weight: 600; }
 }
 .sc-info > p { color: var(--muted); max-width: 640px; }
 .sc-info .tags li { border-color: color-mix(in srgb, var(--b1) 30%, transparent); }
+.sc-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+.sc-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: color-mix(in srgb, var(--b1) 12%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--b1) 35%, transparent);
+  transition: border-color .2s, transform .2s var(--ease), background .2s;
+}
+.sc-store i { font-size: 15px; color: var(--b1); }
+.sc-store:hover { transform: translateY(-2px); border-color: var(--b1); background: color-mix(in srgb, var(--b1) 22%, var(--surface-2)); }
 .sc-info .project__link { padding-top: 6px; }
 .sc-info .project__link:hover { color: var(--b1); }
 .suite-chips {
@@ -1056,11 +1077,17 @@ strong { color: var(--text); font-weight: 600; }
   .hero__grid { grid-template-columns: 1fr; gap: 56px; }
   .hero__visual { width: min(100%, 380px); }
   .about__body { grid-template-columns: 1fr; gap: 40px; }
-  .skills, .minis { grid-template-columns: repeat(2, 1fr); }
+  .pillars { position: static; }
+  .minis { grid-template-columns: repeat(2, 1fr); }
+  .skills { columns: 2; }
   .contact { grid-template-columns: 1fr; padding: 40px; }
-  .showcase { grid-template-columns: 1fr; }
+  .showcase { grid-template-columns: minmax(0, 1fr); grid-template-areas: "start" "end" "stage"; gap: 12px; }
+  .sc-tabs--end { margin-bottom: 8px; }
+  .sc-tabs .sc-tab { flex: none; }
+  .sc-tabs--start .sc-tab:hover { transform: none; }
   .sc-tabs {
     position: static;
+    flex-direction: row;
     display: flex;
     gap: 10px;
     overflow-x: auto;
@@ -1070,7 +1097,7 @@ strong { color: var(--text); font-weight: 600; }
   }
   .sc-tabs { max-height: none; overflow-y: hidden; padding: 0 0 6px; }
   .sc-tabs::-webkit-scrollbar { display: none; }
-  .sc-group { display: none; }
+  .sc-sep { flex: none; align-self: stretch; width: 1px; height: auto; margin: 6px 4px; background: linear-gradient(180deg, transparent, var(--border-strong), transparent); }
   .sc-tab { flex: none; width: auto; scroll-snap-align: start; padding: 12px 16px; }
   .sc-tab:hover { transform: none; }
   .sc-panel:not(.is-active) { display: none; }
@@ -1128,7 +1155,8 @@ strong { color: var(--text); font-weight: 600; }
   .stat { padding: 20px; }
   .stat dd { font-size: 28px; }
   .section { padding-top: 84px; }
-  .skills, .minis, .projects--compact { grid-template-columns: 1fr; }
+  .minis, .projects--compact { grid-template-columns: 1fr; }
+  .skills { columns: 1; }
   .sc-visual { aspect-ratio: auto; padding: 16px; }
   .sc-visual img { width: 100%; border-radius: 10px; }
   .sc-info { padding: 22px 20px 24px; }
